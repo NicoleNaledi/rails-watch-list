@@ -1,0 +1,18 @@
+<div class="container mt-4">
+  <h1>My Movie Lists</h1>
+
+  <div class="text-center mb-4">
+    <%= link_to "Create a new list", new_list_path, class: "btn btn-primary" %>
+  </div>
+
+  <% @lists.each do |list| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <%= image_tag list.image_url, width: 200 if list.image_url.present? %>
+        <h5 class="card-title">
+          <%= link_to list.name, list_path(list) %>
+        </h5>
+      </div>
+    </div>
+  <% end %>
+</div>
